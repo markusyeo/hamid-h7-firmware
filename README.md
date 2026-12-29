@@ -41,6 +41,7 @@ These gaps are in the original firmware and remain in the patched one:
 
 - **No over-temperature cutoff was found.**
 - **The heater can stay on if Bluetooth drops.** No timeout for lost communication was found. The PID also only runs when a new target arrives, so if Artisan stops sending targets, the heater stays where it was.
+- **Low fan doesn't cut the heater while the PID is on.** In manual mode the firmware forces the heater to 0 when the fan is below 30. I found no such check in PID mode, so keep the fan at 30 or above.
 - **PID gains can't be changed.** Every `PID,ON` reloads Kp 2.0, Ki 0.12 and Kd 5.0.
 - **The PID can start at the wrong power.** `PID,ON` starts from the PID's last output, not the current heater setting. A back-to-back roast can open near 100%, and a first roast opens at 5%.
 - **Manual and PID heater scales differ.** Manual 80 gives the same output as PID 100.

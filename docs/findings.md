@@ -47,13 +47,16 @@ This is finer resolution. It isn't proof of better absolute accuracy.
 | Command | Effect |
 | --- | --- |
 | `IO3,<n>` | Set the fan, 0 to 100. Values from 1 to 24 become 25 |
-| `OT1,<n>` | Set the heater. Forced to 0 if the fan is below 30 |
+| `OT1,<n>` | Set the heater. Forced to 0 if the fan is below 30. Doesn't turn the PID off |
 | `IO3,UP` / `DOWN`, `OT1,UP` / `DOWN` | Change by 2 |
 | `PID,ON` | Reload the fixed gains and start the PID |
 | `PID,OFF` | Stop the PID and set the heater to 0 |
 | `PID,SV,<t>` | Set the target and run one PID step |
 | `PID,TUNE` | Start the onboard autotune |
-| `SET,BT,<x>` / `SET,ET,<x>` | Save a calibration offset |
+| `SET,BT,<x>` | Save a BT calibration offset |
+| `SET,ET,<x>` | Does nothing. The code compares against `BT` twice (`0x420018bc`, `0x42001932`) |
+
+Each write must end with a newline, or it is discarded. Only the first command in a write is used.
 
 ## PID
 
@@ -65,5 +68,7 @@ This is finer resolution. It isn't proof of better absolute accuracy.
 ## Safety behaviour
 
 - BT is read by the PID, autotune, LCD, Bluetooth and an end-of-cooling trigger. ET is read only by the LCD and Bluetooth. No over-temperature cutoff was found.
+- The fan-below-30 check runs in `OT1` and in manual mode (`0x4200234c`). It is skipped while the PID is on, and neither `PID,SV` nor `IO3` cuts the heater at low fan.
+- A Bluetooth disconnect only clears a flag and restarts advertising. The heater and PID are left as they were.
 - No timeout that turns the heater off when communication is lost was found.
 - Starting a Wi-Fi update deletes the Bluetooth command, telemetry and autotune tasks (`0x42001ef2`) and doesn't turn the heater off.
