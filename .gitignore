@@ -1,0 +1,13 @@
+# The firmware is the manufacturer's. Never commit images or code extracted from them.
+*.bin
+*.elf
+*.dis
+decompiled_*
+ghidra_project/
+# local
+bench/runs/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store

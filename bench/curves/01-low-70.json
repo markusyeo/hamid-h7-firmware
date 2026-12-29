@@ -1,0 +1,27 @@
+{
+  "name": "01-low-70",
+  "knots": [
+    [
+      0,
+      32
+    ],
+    [
+      120,
+      70
+    ],
+    [
+      240,
+      70
+    ]
+  ],
+  "bt_limit": 85,
+  "et_limit": 115,
+  "heater_limit": 90,
+  "duration_s": 240,
+  "fan": 50,
+  "interval_s": 1.2,
+  "start_bt_max": 45,
+  "telemetry_timeout_s": 3,
+  "cool_bt": 45,
+  "cooldown_timeout_s": 300
+}

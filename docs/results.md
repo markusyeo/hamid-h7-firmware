@@ -1,0 +1,32 @@
+# 70 °C test, 2026-12-29
+
+One roaster, likely an H7S from before the heater upgrade, on 220 V. Empty chamber, fan 50. The target rose from 32 to 70 °C over 120 s, then held for 120 s. The onboard PID controlled the heater, and targets were sent over Bluetooth.
+
+## Last minute of the hold
+
+| | Original | Patched |
+| --- | --- | --- |
+| Bean temperature range | 70.17 to 71.18 °C | 70.08 to 70.65 °C |
+| Bean temperature standard deviation | 0.35 °C | 0.13 °C |
+| Largest jump between readings | 1.01 °C | 0.12 °C |
+| Heater range | 53 to 62 | 57 to 59 |
+| Heater standard deviation | 1.79 | 0.45 |
+
+Over the whole run, peak bean temperature was 71.18 °C on the original and 71.43 °C on the patched firmware. Peak heater was 68 and 65.
+
+## Limits
+
+- One run on each firmware.
+- **The warm-ups can't be compared.** The original's full run started with a warm chamber, just after an aborted run. The patched run started cold and fell up to 11.7 °C behind the target. The original fell 11.8 °C behind in its own cold run.
+- Nothing above 70 °C has been tested, and nothing with beans.
+- The temperatures are the roaster's own readings. There was no reference thermometer.
+
+## Data
+
+| File | Run |
+| --- | --- |
+| [`original-70c-cold-aborted.csv`](../data/original-70c-cold-aborted.csv) | Original, cold start. Stopped at 77 s by a heater limit of 60 in the test script, which was then raised to 90 |
+| [`original-70c-warm.csv`](../data/original-70c-warm.csv) | Original, warm start, complete. Used in the table |
+| [`patched-70c-cold.csv`](../data/patched-70c-cold.csv) | Patched, cold start, complete. Used in the table |
+
+Heater and fan are the roaster's own 0 to 100 units, not measured watts.
