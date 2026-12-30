@@ -1,8 +1,8 @@
 # Bench test runner
 
-Runs a fixed temperature profile on an **empty** roaster and logs it. Stay beside the roaster, ready to switch it off. The stop conditions run on your computer, so they can't turn the heater off if Bluetooth drops.
+`bench.py` runs a fixed temperature profile on an **empty** roaster and logs it. Stay beside the roaster, ready to use its power switch. The stop conditions run on your computer, so they can't turn the heater off if Bluetooth drops.
 
-The bridge mode needs a checkout of [artisan-hamid-h7](https://github.com/markusyeo/artisan-hamid-h7) next to this repo, or pass `--bridge-repo`. It was tested with commit `e374506`.
+The bridge mode needs a checkout of [artisan-hamid-h7](https://github.com/markusyeo/artisan-hamid-h7) next to this repo, or pass `--bridge-repo`. We tested it with commit `e374506`.
 
 Watch readings only. This mode blocks every control command:
 
@@ -24,6 +24,6 @@ uv run bench/bench.py bridge --allow-control
 uv run bench/bench.py run --profile bench/curves/01-low-70.json --empty-chamber --attended
 ```
 
-The run stops at BT 85 °C, ET 115 °C, or heater above 90. It then turns the heater off, keeps the fan on until the chamber cools, and confirms both from the roaster's own readings. If it prints `STOP NOT CONFIRMED`, use the roaster's switch.
+The run stops at BT 85 °C, ET 115 °C, or heater above 90. It then turns the heater off, keeps the fan on until the chamber cools, and confirms both from the roaster's own readings. If it prints `STOP NOT CONFIRMED`, turn the roaster off at its power switch.
 
 On macOS, start the bridge from a terminal app that has Bluetooth permission.
