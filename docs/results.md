@@ -20,7 +20,7 @@ Over the whole run, peak bean temperature was 71.18 °C on the original and 71.4
 
 - The table compares one run on each firmware.
 - You can't compare the warm-ups. The original's full run started with a warm chamber, just after an aborted run. The patched run started cold and fell up to 11.7 °C behind the target. The original fell 11.8 °C behind in its own cold run.
-- We have tested nothing above a 70 °C target, and nothing with beans.
+- We have measured nothing above a 70 °C target. Beans have since been roasted on the same roaster with the patch, but we have no measurements from that roast.
 - The temperatures are the roaster's own readings. We had no reference thermometer.
 
 ## Data
