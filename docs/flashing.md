@@ -53,7 +53,7 @@ The screen shows the same version text before and after the patch, so check the 
 1. Keep the heater off and watch the bean temperature near 30 °C. The original firmware can only show 29.24, 30.22, 31.21, 32.20 and similar steps. The patched firmware also shows values between them.
 2. Heat the empty roaster to a low temperature before you roast beans. Stay beside it.
 
-## The upload fails
+## If the upload fails
 
 1. Turn the roaster off and on again, and check that the heater is at 0.
 2. Try the upload again.

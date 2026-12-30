@@ -19,18 +19,15 @@ Patched temperatures read about 0.5 °C higher on average, because the original 
 
 ## When to use the power switch
 
-The patch doesn't change how the heater behaves. With the original firmware or the patched one, the heater stays on in these cases:
+Turn the roaster off at its power switch if Bluetooth disconnects during a roast. The heater stays on, and the roaster's knobs don't work while it follows a curve. The power switch also stops the fan.
 
-- Bluetooth disconnects during a roast.
-- Artisan stops sending target temperatures.
+The heater also stays on if Artisan stops sending target temperatures. If the bridge is still connected, click **Turn heater off** in the bridge.
 
-While the roaster follows a curve, its heater and fan knobs don't work. If Bluetooth is also disconnected, only the power switch turns the heater off. This also stops the fan.
-
-We found nothing in the firmware that switches the heater off when the roaster gets too hot. Stay with the roaster while it is on.
+Stay with the roaster while it is on. We found nothing in the firmware that switches the heater off when the roaster gets too hot.
 
 Keep the fan at 30 or more while the roaster follows a curve. We found no check that turns the heater off if the fan is slower.
 
-The warning about the knobs comes from reading the firmware. We haven't tried it on a real roaster.
+All of this applies to the original firmware too. We know about the knobs from reading the firmware, and haven't tried them on a real roaster.
 
 ## More
 
