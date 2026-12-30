@@ -2,7 +2,7 @@
 
 [Back to the start page](../README.md)
 
-On 29 December 2026, we ran the original and the patched firmware on one roaster with an empty chamber and the fan at 50. The roaster is on 220 V, and is probably an H7S from before the heater upgrade. The target rose from 32 to 70 °C over 120 s, then held for 120 s. The roaster's own PID controlled the heater, and we sent the targets over Bluetooth.
+On 29 December 2026, we ran the original and the patched firmware on one roaster with an empty chamber and the fan at 50. The roaster is an H7s with the upgraded fan, on 220 V. We don't know its heater wattage. The target rose from 32 to 70 °C over 120 s, then held for 120 s. The roaster's own PID controlled the heater, and we sent the targets over Bluetooth.
 
 ## Last minute of the hold
 

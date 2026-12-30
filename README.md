@@ -3,7 +3,7 @@
 This patch makes the Hamid H7 coffee roaster report temperature in steps of about 0.25 °C instead of 1 °C. [Artisan](https://artisan.tools) then draws a smoother curve, and the roaster holds a steadier temperature.
 
 > [!WARNING]
-> The patch changes the controller of a mains-powered heater. If the install fails, you may need to solder to recover the roaster. It has run on **one roaster**. We measured it there with an empty chamber up to 70 °C, and beans have since been roasted on it. We have no measurements from that roast.
+> The patch changes the controller of a mains-powered heater. If the install fails, you may need to solder to recover the roaster. It has run on **one roaster**, an H7s with the upgraded fan. We measured it with an empty chamber up to 70 °C. Beans have since been roasted on it, but we have no measurements from that roast. The H7 uses the same board.
 
 You can use the H7 with Artisan without this patch. Get the [Hamid H7 Bridge](https://github.com/markusyeo/artisan-hamid-h7) for that.
 
