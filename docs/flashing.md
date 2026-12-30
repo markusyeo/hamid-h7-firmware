@@ -1,34 +1,66 @@
-# Install and roll back
+# Patch and install the firmware
 
-## Before you start
+[Back to the start page](../README.md)
 
-- **You need a recovery plan.** If the new firmware installs but doesn't start, Wi-Fi is gone and you need a USB connection to the ESP32-C3. On the roaster tested here, the USB and BOOT footprints were not populated, so recovery would mean soldering. That route is untested.
-- **Never connect USB while the roaster is plugged into the wall.** GPIO2 drives the heater, and ESP32-C3 download mode needs GPIO2 high, which could turn the heater on with no fan control. Unplugging also keeps your computer away from mains-powered electronics whose isolation is unknown.
-- **The heater must be at 0.** An upload stops Bluetooth control and doesn't turn the heater off.
+> [!WARNING]
+> Never connect USB while the roaster is plugged into the wall. It could turn the heater on with the fan off, and mains voltage could reach your computer.
 
-## Install over Wi-Fi
+If the patched firmware installs but doesn't start, you can't use Wi-Fi to fix it. You then need a USB connection to the ESP32-C3 chip. Our roaster has no USB socket or BOOT button fitted, so we would have to solder them on. We haven't tried this.
 
-1. Empty the chamber and let the roaster cool. Disconnect Artisan, the bridge and any phone app.
-2. Turn the roaster off and on, and check that the heater is at 0.
-3. Put your computer beside the roaster and join its `MATCHBOX_…` Wi-Fi network.
-4. Open `http://192.168.4.1/update`. The page should say **ElegantOTA Lite**.
-5. Leave the mode on **Firmware**. **Choosing a file starts the upload immediately**, so check the file first. Choose `h7-precision.bin`.
-6. Wait for **Update Successful**, then let the roaster restart.
+## 1. Patch your file
 
-## Check it
+You need:
 
-The startup text is the same in both versions. Compare readings instead. Around 30 °C the original can only show 29.24, 30.22, 31.21, 32.20 and so on. The patched firmware shows values in between.
+- Your own copy of the original firmware file.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the patch script.
+- [Git](https://git-scm.com/downloads).
 
-Watch the readings with the heater off before you heat anything, then start with a low temperature and an empty chamber.
+1. Download the code:
+
+   ```bash
+   git clone https://github.com/markusyeo/hamid-h7-firmware.git
+   cd hamid-h7-firmware
+   ```
+
+2. Patch the file. Replace `path/to/original.bin` with the location of yours:
+
+   ```bash
+   uv run patch_firmware.py path/to/original.bin --output h7-precision.bin
+   ```
+
+3. Check that the last line says `Wrote h7-precision.bin`. If it says `Not patched`, the script doesn't recognise your file. Don't install anything.
+4. Keep the original file. You need it to go back.
+
+## 2. Prepare the roaster
+
+1. Empty the chamber and let the roaster cool.
+2. Disconnect Artisan, the bridge and any phone app.
+3. Turn the roaster off and on again.
+4. Check that the heater is at 0. An upload doesn't turn the heater off, and you can't control it over Bluetooth during one.
+
+## 3. Install over Wi-Fi
+
+1. Put the computer beside the roaster and join its `MATCHBOX_...` Wi-Fi network.
+2. Open `http://192.168.4.1/update`. The page says **ElegantOTA Lite**.
+3. Leave the mode on **Firmware**.
+4. Choose `h7-precision.bin`. The upload starts as soon as you choose a file.
+5. Wait for **Update Successful**, then let the roaster restart.
+
+## 4. Check the readings
+
+The screen shows the same version text before and after the patch, so check the temperatures.
+
+1. Keep the heater off and watch the bean temperature near 30 °C. The original firmware can only show 29.24, 30.22, 31.21, 32.20 and similar steps. The patched firmware also shows values between them.
+2. Heat the empty roaster to a low temperature before you roast beans. Stay beside it.
 
 ## If the upload fails
 
-On the tested roaster the first upload stopped at about 14%. The roaster rebooted, the page said "Server returned status code 0", and the original firmware started normally. A second try worked.
+1. Turn the roaster off and on again, and check that the heater is at 0.
+2. Try the upload again.
+3. If it stops at the same point each time, stop trying. Your roaster may have no room for updates.
 
-The likely cause is a bug in the original firmware, not proven: starting an upload deletes the Bluetooth telemetry task, but the LCD task keeps notifying it (`0x42001b60`), which writes to freed memory. That would crash by chance.
+Our first upload stopped at about 14%, and the page said "Server returned status code 0". The roaster restarted with the original firmware, and the second upload worked. The [likely cause](findings.md#wi-fi-updates) is a fault in the original firmware.
 
-A failed upload shouldn't damage the installed firmware. The flash driver refuses to overwrite the running app, and the updater switches over only after a complete image passes its check. If repeated uploads stop at the same point, stop and investigate, because that roaster may have no spare slot for updates.
+## Go back to the original firmware
 
-## Roll back
-
-Follow the same steps with your original `.bin`. Rollback uses the same updater, so it may also need more than one try. It hasn't been tested on this roaster.
+Follow steps 2 and 3 with your original file. We haven't tried this.

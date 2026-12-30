@@ -1,6 +1,8 @@
-# 70 °C test, 2026-12-29
+# Test results
 
-One roaster, likely an H7S from before the heater upgrade, on 220 V. Empty chamber, fan 50. The target rose from 32 to 70 °C over 120 s, then held for 120 s. The onboard PID controlled the heater, and targets were sent over Bluetooth.
+[Back to the start page](../README.md)
+
+On 29 December 2026, we ran the original and the patched firmware on one roaster with an empty chamber and the fan at 50. The roaster is on 220 V, and is probably an H7S from before the heater upgrade. The target rose from 32 to 70 °C over 120 s, then held for 120 s. The roaster's own PID controlled the heater, and we sent the targets over Bluetooth.
 
 ## Last minute of the hold
 
@@ -12,14 +14,14 @@ One roaster, likely an H7S from before the heater upgrade, on 220 V. Empty chamb
 | Heater range | 53 to 62 | 57 to 59 |
 | Heater standard deviation | 1.79 | 0.45 |
 
-Over the whole run, peak bean temperature was 71.18 °C on the original and 71.43 °C on the patched firmware. Peak heater was 68 and 65.
+Over the whole run, peak bean temperature was 71.18 °C on the original and 71.43 °C on the patched firmware. Peak heater was 68 on the original and 65 on the patched firmware.
 
 ## Limits
 
-- One run on each firmware.
-- **The warm-ups can't be compared.** The original's full run started with a warm chamber, just after an aborted run. The patched run started cold and fell up to 11.7 °C behind the target. The original fell 11.8 °C behind in its own cold run.
-- Nothing above 70 °C has been tested, and nothing with beans.
-- The temperatures are the roaster's own readings. There was no reference thermometer.
+- The table compares one run on each firmware.
+- You can't compare the warm-ups. The original's full run started with a warm chamber, just after an aborted run. The patched run started cold and fell up to 11.7 °C behind the target. The original fell 11.8 °C behind in its own cold run.
+- We have measured nothing above a 70 °C target. Beans have since been roasted on the same roaster with the patch, but we have no measurements from that roast.
+- The temperatures are the roaster's own readings. We had no reference thermometer.
 
 ## Data
 
